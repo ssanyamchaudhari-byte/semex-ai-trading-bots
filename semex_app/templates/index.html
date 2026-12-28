@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEMEX AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:18px;
+ background:#100b16;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:22px
+}
+h1{font-size:25px;color:#ff42b8;margin:0}
+small{color:#aaa}
+.online{color:#ffe34d;font-weight:bold}
+.card{
+ background:#201525;
+ border:1px solid #71315f;
+ border-radius:18px;
+ padding:19px;margin-bottom:17px;
+ box-shadow:0 4px 20px #0005
+}
+h3{color:#ffe34d;margin-top:0}
+select{
+ width:100%;padding:15px;margin:8px 0;
+ border-radius:10px;border:1px solid #a13b82;
+ background:#301b32;color:white;font-size:15px
+}
+button{
+ width:100%;padding:16px;
+ border:0;border-radius:12px;
+ background:linear-gradient(90deg,#ff35b5,#ffe34d);
+ color:#190b17;font-weight:bold;
+ font-size:16px;margin-top:12px
+}
+.signal{text-align:center;padding:28px 15px}
+#signal{
+ font-size:38px;font-weight:bold;
+ color:#ffe34d;margin:20px
+}
+.pink{color:#ff42b8}
+.yellow{color:#ffe34d}
+.info{color:#cbbaca;font-size:14px;line-height:1.8}
+.row{display:flex;justify-content:space-between}
+footer{
+ display:flex;justify-content:space-around;
+ padding:18px;color:#ff42b8;font-weight:bold
+}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<h1>SEMEX AI</h1>
+<small>PRO TRADING SIGNALS</small>
+</div>
+<div class="online">● ONLINE</div>
+</header>
+
+<div class="card">
+<h3>🌍 MARKET SELECTION</h3>
+<select id="pair">
+<option>EUR/USD</option>
+<option>GBP/USD</option>
+<option>USD/JPY</option>
+<option>AUD/USD</option>
+<option>EUR/GBP</option>
+<option>EUR/USD OTC</option>
+<option>GBP/USD OTC</option>
+<option>AUD/USD OTC</option>
+</select>
+
+<select id="market">
+<option>Regular Market</option>
+<option>OTC Market</option>
+</select>
+
+<select id="timeframe">
+<option value="60">1 Minute</option>
+<option value="300">5 Minutes</option>
+</select>
+</div>
+
+<div class="card signal">
+<small>SEMEX AI SIGNAL ANALYSIS</small>
+<div id="signal">WAITING</div>
+<div class="yellow">LIVE SIGNAL STATUS</div>
+<p id="detail" class="info">
+Waiting for market data connection...
+</p>
+<button onclick="getSignal()">↻ GET NEW SIGNAL</button>
+</div>
+
+<div class="card">
+<h3>⚙️ TRADING SETTINGS</h3>
+<p class="info">Strategy: EMA + RSI</p>
+<p class="info">Platform: Pocket Option</p>
+<p class="info">Signal mode: Manual</p>
+<p class="info">Timeframe: <span id="selected">1 Minute</span></p>
+</div>
+
+<div class="card">
+<h3>📊 SIGNAL HISTORY</h3>
+<p id="history" class="info">No signals yet</p>
+</div>
+
+<div class="card">
+<h3>💬 AI CHAT</h3>
+<p class="info">SEMEX AI market analysis assistant</p>
+<p class="info">AI connection not configured yet.</p>
+</div>
+
+<footer>
+<span>⌂ HOME</span>
+<span>◉ AI CHAT</span>
+</footer>
+
+<script>
+document.getElementById("timeframe").onchange=function(){
+ document.getElementById("selected").innerText=
+ this.value==="60"?"1 Minute":"5 Minutes";
+};
+
+function getSignal(){
+ document.getElementById("signal").innerText="WAITING";
+ document.getElementById("detail").innerText=
+ "Live market data and signal engine are not connected yet. No trade signal generated.";
+}
+</script>
+
+</body>
+</html>

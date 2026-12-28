@@ -1,0 +1,6 @@
+.env
+logs/
+data/
+tools/eurusd_compare/output/
+__pycache__/
+*.py[cod]
