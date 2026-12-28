@@ -146,3 +146,5 @@ Optional: `PO_EXPERIMENT_LABEL=15/15` overrides the auto label used in compariso
 ## Important
 
 No strategy guarantees profit. Treat this as research/automation infrastructure and validate on demo first.
+# semex-ai-trading-bots
+SEMEX AI - Pocket Option Trading Signals Android App
